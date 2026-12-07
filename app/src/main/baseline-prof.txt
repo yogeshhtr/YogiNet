@@ -1,0 +1,3 @@
+HSPLcom/yogi/net/**->**(**)**
+Lcom/yogi/net/**;
+HSPLkotlin/**->**(**)**

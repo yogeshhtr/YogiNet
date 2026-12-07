@@ -26,17 +26,19 @@ jobs:
           gradle-version: '8.2'
 
       - name: Generate Gradle Wrapper
-        run: gradle wrapper
+        run: |
+          for i in 1 2 3; do gradle wrapper --stacktrace && exit 0; echo "retry $i"; sleep 30; done
+          exit 1
 
       - name: Run unit tests
         run: ./gradlew testDebugUnitTest --stacktrace
         continue-on-error: true
 
       - name: Build APK
-        run: ./gradlew assembleDebug --stacktrace
+        run: ./gradlew assembleRelease --stacktrace
 
       - name: Name the APK
-        run: cp app/build/outputs/apk/debug/app-debug.apk YogiNet.apk
+        run: cp app/build/outputs/apk/release/app-release.apk YogiNet.apk
 
       - name: Upload APK (artifact)
         uses: actions/upload-artifact@v4
